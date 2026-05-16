@@ -1,0 +1,24 @@
+{% extends 'Etudiants/base.html' %}
+{% block content %}
+<h2>Liste des Matieres</h2>
+<a href="{% url 'ajouter_matiere' %}">+ Ajouter Matiere</a>
+<table border="1">
+    <thead>
+        <tr><th>Code</th><th>Nom</th><th>Coefficient</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for m in matieres %}
+        <tr>
+            <td>{{ m.code }}</td>
+            <td>{{ m.nom }}</td>
+            <td>{{ m.coefficient }}</td>
+            <td>
+                <a href="{% url 'update' 1 m.code '0' %}">Modifier</a> |
+                <a href="{% url 'delete' 1 m.code '0' %}"
+                   style="color:red">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

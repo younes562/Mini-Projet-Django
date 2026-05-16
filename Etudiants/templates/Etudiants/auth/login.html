@@ -1,0 +1,10 @@
+{% extends 'Etudiants/base.html' %}
+{% block content %}
+<h2>Se connecter</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Connexion</button>
+    <a href="{% url 'register' %}">Pas encore de compte ?</a>
+</form>
+{% endblock %}

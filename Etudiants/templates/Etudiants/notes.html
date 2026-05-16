@@ -1,0 +1,30 @@
+{% extends 'Etudiants/base.html' %}
+{% block content %}
+<h2>Liste des Notes</h2>
+<a href="{% url 'ajouter_note' %}">+ Ajouter Note</a>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Etudiant</th><th>Matiere</th>
+            <th>Note</th><th>Semestre</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for n in notes %}
+        <tr>
+            <td>{{ n.etudiant.nom }} {{ n.etudiant.prenom }}</td>
+            <td>{{ n.matiere.nom }}</td>
+            <td>{{ n.valeur }}</td>
+            <td>{{ n.semestre }}</td>
+            <td>
+                <a href="{% url 'update' 2 n.etudiant.cne n.matiere.code %}">
+                    Modifier
+                </a> |
+                <a href="{% url 'delete' 2 n.etudiant.cne n.matiere.code %}"
+                   style="color:red">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

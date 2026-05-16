@@ -1,0 +1,44 @@
+{% extends 'Etudiants/base.html' %}
+{% block content %}
+<h2>Liste des Etudiants</h2>
+
+{% if perms.Etudiants.add_etudiant %}
+    <a href="{% url 'ajouter_etudiant' %}">+ Ajouter Etudiant</a>
+{% endif %}
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>CNE</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>Filiere</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in etudiants %}
+        <tr>
+            <td>{{ e.cne }}</td>
+            <td>{{ e.nom }}</td>
+            <td>{{ e.prenom }}</td>
+            <td>{{ e.filiere }}</td>
+            <td>
+                {% if e.cne %}
+                    {% if perms.Etudiants.change_etudiant %}
+                        <a href="{% url 'update' 0 e.cne '0' %}">Modifier</a>
+                    {% endif %}
+                    {% if perms.Etudiants.delete_etudiant %}
+                        <a href="{% url 'delete' 0 e.cne '0' %}"
+                           style="color:red">Supprimer</a>
+                    {% endif %}
+                    {% if not perms.Etudiants.change_etudiant and not perms.Etudiants.delete_etudiant %}
+                        <span>Lecture seule</span>
+                    {% endif %}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'Etudiants/base.html' %}
+{% block content %}
+<h2>Tableau de Bord - Administrateur</h2>
+<hr>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Element</th>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Etudiants</td>
+            <td>{{ nb_etudiants }}</td>
+        </tr>
+        <tr>
+            <td>Matieres</td>
+            <td>{{ nb_matieres }}</td>
+        </tr>
+        <tr>
+            <td>Notes</td>
+            <td>{{ nb_notes }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endblock %}
